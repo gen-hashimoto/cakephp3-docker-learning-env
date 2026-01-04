@@ -1,0 +1,11 @@
+# Docker / runtime
+db-data/
+vendor/
+node_modules/
+
+# CakePHP
+tmp/
+logs/
+
+# OS
+.DS_Store

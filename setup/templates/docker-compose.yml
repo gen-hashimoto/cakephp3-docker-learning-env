@@ -1,0 +1,37 @@
+services:
+  web:
+    build: ./docker
+    container_name: cakephp3-web
+    ports:
+      - "8080:80" # http://localhost:8080 でアクセス
+    volumes:
+      - ./app:/var/www/html # CakePHP プロジェクトをここにマウント
+    depends_on:
+      - db
+
+  db:
+    image: mysql:5.7
+    platform: linux/amd64 # ← これを追加
+    container_name: cakephp3-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: cakephp
+      MYSQL_USER: cakeuser
+      MYSQL_PASSWORD: cakepass
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./db-data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: cakephp3-phpmyadmin
+    environment:
+      PMA_HOST: db # ← MySQLのサービス名（db）を指定
+      PMA_USER: root # ログインユーザー（例）
+      PMA_PASSWORD: root # 上の MYSQL_ROOT_PASSWORD と揃える
+    ports:
+      - "8081:80" # http://localhost:8081 でアクセス
+    depends_on:
+      - db
