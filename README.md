@@ -71,7 +71,7 @@ cd /var/www/html
 ## 4. CakePHP 3.8 プロジェクト作成
 
 ```bash
-composer create-project --prefer-dist "cakephp/app:3.8._" .
+composer create-project --prefer-dist "cakephp/app:3.8.*" .
 # cakephpのバージョンは状況に合わせて指定
 # 「.」はカレントディレクトリにインストールする指定
 ```
@@ -92,6 +92,8 @@ composer create-project --prefer-dist "cakephp/app:3.8._" .
   }
 }
 ```
+
+`composer.json` を修正した場合、依存関係の取得が途中で止まっていたら `composer install` を再実行してください。
 
 ## 6. app.php の作成と Security.salt 設定
 
